@@ -3,134 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin — Hirely</title>
+<title>Admin — JobBoard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy-950:#0A1628;
-    --navy-800:#132445;
-    --indigo:#4F46E5;
-    --indigo-light:#EEF0FF;
-    --amber:#F5A623;
-    --amber-dark:#DD8F14;
-    --ivory:#FAF9F5;
-    --ink:#111827;
-    --slate:#64748B;
-    --line:#E8E5DC;
+    --blue:#2158E4;
+    --blue-dark:#1A46BD;
+    --ink:#1F2937;
+    --slate:#6B7280;
+    --line:#EAEAEA;
+    --bg:#F4F5F7;
     --green:#16A34A;
     --red:#DC2626;
+    --amber:#DD8F14;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{ background:var(--ivory); color:var(--ink); font-family:'Inter',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
-  h1,h2,h3,.display{ font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em; }
+  body{ background:var(--bg); color:var(--ink); font-family:'Inter',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
 
   /* ---------- LOGIN ---------- */
   #loginScreen{
     min-height:100vh; display:flex; align-items:center; justify-content:center;
-    background:
-      radial-gradient(circle at 80% 0%, rgba(79,70,229,0.5) 0%, rgba(79,70,229,0) 45%),
-      linear-gradient(180deg, var(--navy-950) 0%, var(--navy-800) 100%);
+    background: linear-gradient(135deg,#1F2937,#111827);
     padding:20px;
   }
   .login-box{
-    background:#fff; padding:36px 30px; border-radius:18px;
-    width:100%; max-width:360px; box-shadow:0 24px 60px rgba(0,0,0,0.35); text-align:center;
+    background:#fff; padding:36px 30px; border-radius:16px;
+    width:100%; max-width:360px; box-shadow:0 24px 60px rgba(0,0,0,0.3); text-align:center;
   }
   .login-box .logo-mark{
-    width:44px; height:44px; border-radius:12px; margin:0 auto 16px;
-    background:linear-gradient(135deg, var(--indigo), #7c74f0);
-    display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:18px;
+    width:44px; height:44px; border-radius:10px; margin:0 auto 16px;
+    background:linear-gradient(135deg, var(--blue), #5B8DEF);
+    display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:18px;
   }
-  .login-box h2{ margin-bottom:6px; font-size:20px; }
+  .login-box h2{ margin-bottom:6px; font-size:20px; font-weight:800; }
   .login-box p{ color:var(--slate); font-size:13px; margin-bottom:22px; }
   .login-box input{
     width:100%; padding:13px 14px; border-radius:10px; border:1.5px solid var(--line);
     font-size:14px; margin-bottom:12px; outline:none; font-family:inherit;
   }
-  .login-box input:focus{ border-color:var(--indigo); }
+  .login-box input:focus{ border-color:var(--blue); }
   .login-box button{
     width:100%; padding:13px; border:none; border-radius:10px;
-    background:var(--indigo); color:#fff; font-weight:700; font-size:14px; cursor:pointer;
-    transition:background .15s ease;
+    background:var(--blue); color:#fff; font-weight:700; font-size:14px; cursor:pointer;
   }
-  .login-box button:hover{ background:#4338CA; }
+  .login-box button:hover{ background:var(--blue-dark); }
   .login-error{ color:var(--red); font-size:13px; margin-top:10px; display:none; }
 
   /* ---------- ADMIN SHELL ---------- */
   #adminScreen{ display:none; }
   header{
-    background:var(--navy-950); color:#fff; padding:18px 24px;
+    background:#fff; border-bottom:1px solid var(--line); padding:16px 24px;
     display:flex; justify-content:space-between; align-items:center;
   }
-  header .brand{ display:flex; align-items:center; gap:10px; }
+  header .brand{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:16px; }
   header .brand .mark{
-    width:30px; height:30px; border-radius:8px;
-    background:linear-gradient(135deg, var(--indigo), #7c74f0);
-    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px;
+    width:28px; height:28px; border-radius:8px;
+    background:linear-gradient(135deg, var(--blue), #5B8DEF);
+    display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:13px;
   }
-  header h1{ font-size:16px; font-weight:600; }
   .logout-btn{
-    background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.15);
-    padding:8px 14px; border-radius:8px; font-size:13px; cursor:pointer; font-family:inherit;
+    background:var(--bg); color:var(--ink); border:1px solid var(--line);
+    padding:8px 14px; border-radius:8px; font-size:13px; cursor:pointer; font-family:inherit; font-weight:600;
   }
-  .logout-btn:hover{ background:rgba(255,255,255,0.15); }
+  .logout-btn:hover{ background:#EAEBEF; }
 
   .container{ max-width:860px; margin:0 auto; padding:28px 20px 60px; }
 
   .panel{
-    background:#fff; border:1px solid var(--line); border-radius:16px;
-    padding:24px; box-shadow:0 2px 12px rgba(10,22,40,0.05); margin-bottom:24px;
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:24px; box-shadow:0 1px 3px rgba(0,0,0,0.03); margin-bottom:24px;
   }
-  .panel h3{ font-size:16px; margin-bottom:16px; color:var(--ink); }
+  .panel h3{ font-size:16px; margin-bottom:16px; color:var(--ink); font-weight:800; }
 
   label{ font-size:12.5px; font-weight:700; color:var(--slate); text-transform:uppercase; letter-spacing:0.04em; display:block; margin-bottom:5px; margin-top:14px; }
   input[type=text], textarea{
     width:100%; padding:11px 13px; border-radius:9px; border:1.5px solid var(--line);
     font-size:14px; outline:none; font-family:inherit; color:var(--ink);
   }
-  input[type=text]:focus, textarea:focus{ border-color:var(--indigo); }
-  textarea{ resize:vertical; min-height:90px; }
+  input[type=text]:focus, textarea:focus{ border-color:var(--blue); }
+  textarea{ resize:vertical; min-height:80px; }
+  .hint{ font-size:12px; color:var(--slate); margin-top:4px; }
 
   .row2{ display:flex; gap:12px; }
   .row2 > div{ flex:1; }
 
-  .tag-preview{ display:flex; align-items:center; gap:8px; margin-top:8px; font-size:12.5px; color:var(--slate); }
-  .tag-preview .chip-preview{
-    font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;
-    padding:3px 9px; border-radius:6px;
+  .logo-preview{
+    width:52px; height:52px; border-radius:50%; background:#F1F3F6; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; overflow:hidden;
+    margin-top:8px;
   }
+  .logo-preview img{ width:100%; height:100%; object-fit:cover; }
 
   .checkbox-row{ display:flex; align-items:center; gap:8px; margin-top:16px; }
-  .checkbox-row input{ width:16px; height:16px; accent-color:var(--indigo); }
+  .checkbox-row input{ width:16px; height:16px; accent-color:var(--blue); }
   .checkbox-row label{ margin:0; text-transform:none; font-weight:600; color:var(--ink); }
 
   .form-actions{ margin-top:20px; display:flex; gap:10px; }
   .btn{ padding:11px 20px; border:none; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit; }
-  .btn-primary{ background:var(--indigo); color:#fff; }
-  .btn-primary:hover{ background:#4338CA; }
-  .btn-cancel{ background:var(--ivory); border:1.5px solid var(--line); color:var(--slate); }
-  .btn-cancel:hover{ background:#F0EEE6; }
+  .btn-primary{ background:var(--blue); color:#fff; }
+  .btn-primary:hover{ background:var(--blue-dark); }
+  .btn-cancel{ background:var(--bg); border:1.5px solid var(--line); color:var(--slate); }
+  .btn-cancel:hover{ background:#EAEBEF; }
 
   .job-row{
     display:flex; justify-content:space-between; align-items:flex-start; gap:14px;
     padding:16px 0; border-bottom:1px solid var(--line);
   }
   .job-row:last-child{ border-bottom:none; }
-  .job-info{ flex:1; min-width:0; }
+  .job-info{ flex:1; min-width:0; display:flex; gap:12px; }
+  .job-info .row-logo{
+    width:42px; height:42px; border-radius:50%; background:#F1F3F6; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; overflow:hidden; flex-shrink:0;
+  }
+  .job-info .row-logo img{ width:100%; height:100%; object-fit:cover; }
   .job-info .jt{ font-weight:700; font-size:15px; color:var(--ink); }
-  .job-info .jl{ font-size:13px; color:var(--slate); margin-top:2px; }
-  .job-info .jd{ font-size:13px; color:#4B5563; margin-top:8px; white-space:pre-line; }
+  .job-info .jl{ font-size:13px; color:var(--slate); margin-top:2px; white-space:pre-line; }
   .status-pill{ display:inline-block; font-size:11px; font-weight:700; padding:3px 9px; border-radius:6px; margin-top:8px; }
   .status-active{ background:#DCFCE7; color:var(--green); }
   .status-inactive{ background:#FEE2E2; color:var(--red); }
 
   .job-actions{ display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
   .icon-btn{ border:none; padding:7px 13px; border-radius:7px; font-size:12px; cursor:pointer; font-weight:700; font-family:inherit; white-space:nowrap; }
-  .icon-btn.edit{ background:var(--indigo-light); color:var(--indigo); }
-  .icon-btn.edit:hover{ background:#E0E1FF; }
-  .icon-btn.toggle{ background:#FEF3E2; color:var(--amber-dark); }
+  .icon-btn.edit{ background:#E8EFFF; color:var(--blue); }
+  .icon-btn.edit:hover{ background:#D6E2FF; }
+  .icon-btn.toggle{ background:#FEF3E2; color:var(--amber); }
   .icon-btn.toggle:hover{ background:#FDE8C8; }
   .icon-btn.delete{ background:#FEE2E2; color:var(--red); }
   .icon-btn.delete:hover{ background:#FECACA; }
@@ -143,9 +141,9 @@
 <!-- ===================== LOGIN SCREEN ===================== -->
 <div id="loginScreen">
   <div class="login-box">
-    <div class="logo-mark">H</div>
+    <div class="logo-mark">J</div>
     <h2>Admin Login</h2>
-    <p>Hirely Admin Panel</p>
+    <p>JobBoard Admin Panel</p>
     <input type="password" id="passInput" placeholder="Enter password" onkeydown="if(event.key==='Enter') tryLogin()">
     <button onclick="tryLogin()">Log In</button>
     <div class="login-error" id="loginError">Incorrect password, try again</div>
@@ -155,39 +153,26 @@
 <!-- ===================== ADMIN PANEL ===================== -->
 <div id="adminScreen">
   <header>
-    <div class="brand">
-      <div class="mark">H</div>
-      <h1>Hirely — Admin Panel</h1>
-    </div>
+    <div class="brand"><span class="mark">J</span>JobBoard — Admin Panel</div>
     <button class="logout-btn" onclick="logout()">Logout</button>
   </header>
 
   <div class="container">
 
     <div class="panel">
-      <h3 id="formTitle">Add New Job</h3>
+      <h3 id="formTitle">Add New Listing</h3>
       <input type="hidden" id="editId">
 
-      <label>Job Title *</label>
-      <input type="text" id="fTitle" placeholder="e.g. Customer Support Representative">
+      <label>Company Name *</label>
+      <input type="text" id="fCompany" placeholder="e.g. Dhaka Stock Exchange PLC." oninput="updateLogoPreview()">
 
-      <div class="row2">
-        <div>
-          <label>Location *</label>
-          <input type="text" id="fLocation" placeholder="e.g. Remote (USA) / New York, NY">
-        </div>
-        <div>
-          <label>Tag / Badge (optional)</label>
-          <input type="text" id="fTag" placeholder="e.g. Urgent, Remote, Full-time" oninput="updateTagPreview()">
-        </div>
-      </div>
-      <div class="tag-preview">
-        <span>Preview:</span>
-        <span class="chip-preview" id="tagPreview" style="display:none;"></span>
-      </div>
+      <label>Company Logo URL (optional)</label>
+      <input type="text" id="fLogo" placeholder="https://example.com/logo.png" oninput="updateLogoPreview()">
+      <div class="logo-preview" id="logoPreview"></div>
 
-      <label>Description *</label>
-      <textarea id="fDesc" placeholder="Enter full job description..."></textarea>
+      <label>Job Title(s) *</label>
+      <textarea id="fTitles" placeholder="One job title per line, e.g.&#10;Chief Financial Officer&#10;Senior Accountant"></textarea>
+      <div class="hint">Add one title per line — each will show as its own bullet on the card.</div>
 
       <label>Apply Link (URL) *</label>
       <input type="text" id="fApplyLink" placeholder="https://yourcompany.com/apply or application form link">
@@ -198,13 +183,13 @@
       </div>
 
       <div class="form-actions">
-        <button class="btn btn-primary" onclick="saveJob()">Save Job</button>
+        <button class="btn btn-primary" onclick="saveJob()">Save Listing</button>
         <button class="btn btn-cancel" onclick="resetForm()">Cancel</button>
       </div>
     </div>
 
     <div class="panel">
-      <h3>All Jobs</h3>
+      <h3>All Listings</h3>
       <div id="jobsList"><div class="empty-state">Loading...</div></div>
     </div>
 
@@ -232,34 +217,28 @@ const db = firebase.database();
 // =======================================================
 
 // ================== ADMIN PASSWORD ==================
-// Set your own password here
 const ADMIN_PASSWORD = "jun";
 // =======================================================
 
-// Tag -> accent color map (keep in sync with index.html)
-const TAG_COLORS = {
-  'urgent':'#F5A623', 'remote':'#4F46E5', 'full-time':'#16A34A',
-  'part-time':'#8B5CF6', 'contract':'#0D9488', 'internship':'#E11D48'
-};
-const FALLBACK_COLORS = ['#4F46E5','#0D9488','#8B5CF6','#F5A623','#16A34A','#E11D48'];
-function colorForTag(tag){
-  if(!tag) return '#4F46E5';
-  const key = tag.trim().toLowerCase();
-  if (TAG_COLORS[key]) return TAG_COLORS[key];
+const AVATAR_COLORS = ['#2158E4','#0D9488','#8B5CF6','#F59E0B','#DC2626','#16A34A','#DB2777'];
+function colorForName(name){
   let hash = 0;
-  for (let i=0;i<key.length;i++){ hash = key.charCodeAt(i) + ((hash<<5)-hash); }
-  return FALLBACK_COLORS[Math.abs(hash) % FALLBACK_COLORS.length];
+  for (let i=0;i<name.length;i++){ hash = name.charCodeAt(i) + ((hash<<5)-hash); }
+  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
 }
 
-function updateTagPreview(){
-  const val = document.getElementById('fTag').value.trim();
-  const preview = document.getElementById('tagPreview');
-  if (!val){ preview.style.display = 'none'; return; }
-  const color = colorForTag(val);
-  preview.style.display = 'inline-block';
-  preview.style.color = color;
-  preview.style.background = color + '1F';
-  preview.textContent = val;
+function updateLogoPreview(){
+  const name = document.getElementById('fCompany').value.trim();
+  const url = document.getElementById('fLogo').value.trim();
+  const preview = document.getElementById('logoPreview');
+  if (!name && !url){ preview.innerHTML = ''; preview.style.background = '#F1F3F6'; return; }
+  if (url){
+    preview.style.background = '#F1F3F6';
+    preview.innerHTML = `<img src="${url}" alt="logo">`;
+  } else {
+    preview.style.background = colorForName(name);
+    preview.textContent = name.charAt(0).toUpperCase();
+  }
 }
 
 function tryLogin(){
@@ -306,23 +285,29 @@ function renderJobsList(data){
   const keys = Object.keys(data).sort((a,b) => (data[b].createdAt||0) - (data[a].createdAt||0));
 
   if (!keys.length){
-    list.innerHTML = '<div class="empty-state">No jobs added yet</div>';
+    list.innerHTML = '<div class="empty-state">No listings added yet</div>';
     return;
   }
 
   list.innerHTML = keys.map(id => {
     const job = data[id];
     const active = job.active !== false;
-    const color = colorForTag(job.tag);
+    const name = job.companyName || 'Company';
+    const initial = name.charAt(0).toUpperCase();
+    const color = colorForName(name);
     return `
       <div class="job-row">
         <div class="job-info">
-          <div class="jt">${escapeHtml(job.title)}</div>
-          <div class="jl">${escapeHtml(job.location || '')}${job.tag ? ` · <span style="color:${color};font-weight:700;">${escapeHtml(job.tag)}</span>` : ''}</div>
-          <div class="jd">${escapeHtml(job.description || '')}</div>
-          <span class="status-pill ${active ? 'status-active' : 'status-inactive'}">
-            ${active ? 'Active' : 'Hidden'}
-          </span>
+          <div class="row-logo" style="background:${job.logoUrl ? '#F1F3F6' : color};">
+            ${job.logoUrl ? `<img src="${escapeHtml(job.logoUrl)}" alt="${escapeHtml(name)}">` : initial}
+          </div>
+          <div>
+            <div class="jt">${escapeHtml(name)}</div>
+            <div class="jl">${escapeHtml(job.jobTitles || '')}</div>
+            <span class="status-pill ${active ? 'status-active' : 'status-inactive'}">
+              ${active ? 'Active' : 'Hidden'}
+            </span>
+          </div>
         </div>
         <div class="job-actions">
           <button class="icon-btn edit" onclick="editJob('${id}')">Edit</button>
@@ -335,20 +320,19 @@ function renderJobsList(data){
 }
 
 function saveJob(){
-  const title = document.getElementById('fTitle').value.trim();
-  const location = document.getElementById('fLocation').value.trim();
-  const tag = document.getElementById('fTag').value.trim();
-  const description = document.getElementById('fDesc').value.trim();
+  const companyName = document.getElementById('fCompany').value.trim();
+  const logoUrl = document.getElementById('fLogo').value.trim();
+  const jobTitles = document.getElementById('fTitles').value.trim();
   const applyLink = document.getElementById('fApplyLink').value.trim();
   const active = document.getElementById('fActive').checked;
   const editId = document.getElementById('editId').value;
 
-  if (!title || !location || !description || !applyLink){
-    alert('Please fill in Title, Location, Description and Apply Link');
+  if (!companyName || !jobTitles || !applyLink){
+    alert('Please fill in Company Name, Job Title(s) and Apply Link');
     return;
   }
 
-  const jobData = { title, location, tag, description, applyLink, active };
+  const jobData = { companyName, logoUrl, jobTitles, applyLink, active };
 
   if (editId){
     db.ref('jobs/' + editId).update(jobData)
@@ -366,14 +350,13 @@ function editJob(id){
   const job = jobsCache[id];
   if (!job) return;
   document.getElementById('editId').value = id;
-  document.getElementById('fTitle').value = job.title || '';
-  document.getElementById('fLocation').value = job.location || '';
-  document.getElementById('fTag').value = job.tag || '';
-  document.getElementById('fDesc').value = job.description || '';
+  document.getElementById('fCompany').value = job.companyName || '';
+  document.getElementById('fLogo').value = job.logoUrl || '';
+  document.getElementById('fTitles').value = job.jobTitles || '';
   document.getElementById('fApplyLink').value = job.applyLink || '';
   document.getElementById('fActive').checked = job.active !== false;
-  document.getElementById('formTitle').textContent = 'Edit Job';
-  updateTagPreview();
+  document.getElementById('formTitle').textContent = 'Edit Listing';
+  updateLogoPreview();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -384,20 +367,19 @@ function toggleActive(id){
 }
 
 function deleteJob(id){
-  if (!confirm('Are you sure you want to delete this job?')) return;
+  if (!confirm('Are you sure you want to delete this listing?')) return;
   db.ref('jobs/' + id).remove();
 }
 
 function resetForm(){
   document.getElementById('editId').value = '';
-  document.getElementById('fTitle').value = '';
-  document.getElementById('fLocation').value = '';
-  document.getElementById('fTag').value = '';
-  document.getElementById('fDesc').value = '';
+  document.getElementById('fCompany').value = '';
+  document.getElementById('fLogo').value = '';
+  document.getElementById('fTitles').value = '';
   document.getElementById('fApplyLink').value = '';
   document.getElementById('fActive').checked = true;
-  document.getElementById('formTitle').textContent = 'Add New Job';
-  updateTagPreview();
+  document.getElementById('formTitle').textContent = 'Add New Listing';
+  updateLogoPreview();
 }
 </script>
 
